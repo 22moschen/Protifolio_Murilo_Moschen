@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+@theme {
+  --color-bg: #07080a;
+  --color-fg: #e9eef5;
+  --color-muted: rgba(233, 238, 245, 0.72);
+  --color-subtle: rgba(233, 238, 245, 0.6);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-card: rgba(255, 255, 255, 0.04);
+  --color-primary: #6ee7ff;
+  --color-primary-2: #7c3aed;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-error: #fb7185;
+
+  --radius-card: 18px;
+
+  --animate-glow: glow 3s infinite alternate;
+
+  @keyframes glow {
+    0% {
+      box-shadow: 0 0 6px rgba(110, 231, 255, 0.18);
+    }
+    100% {
+      box-shadow: 0 0 24px rgba(124, 58, 237, 0.28);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(1200px 700px at 15% 15%, rgba(110, 231, 255, 0.12), transparent 55%),
+    radial-gradient(1000px 650px at 85% 20%, rgba(124, 58, 237, 0.16), transparent 60%),
+    radial-gradient(900px 600px at 50% 105%, rgba(110, 231, 255, 0.08), transparent 55%),
+    var(--color-bg);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(110, 231, 255, 0.22);
+}
+
+.glass {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.grid-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 0);
+  background-size: 22px 22px;
+  background-position: 0 0;
+  mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid rgba(110, 231, 255, 0.6);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07080a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
